@@ -131,44 +131,95 @@ const observer = new IntersectionObserver(
 
 revealEls.forEach((el) => observer.observe(el));
 
-// ── ANALYSIS CARD EXPAND ON CLICK (delegated)
+// ── ANALYSIS CARD REDESIGN INTERACTION ──
+const analysisContainer = document.querySelector(".analysis-container");
 const analysisGrid = document.querySelector(".analysis-grid");
 const analysisCards = document.querySelectorAll(".analysis-card");
-function collapseAll() {
+const detailPane = document.querySelector(".analysis-detail-pane");
+
+let fadeTimeout = null;
+
+function resetAnalysis() {
+  if (analysisContainer) {
+    analysisContainer.classList.remove("has-active");
+  }
   analysisCards.forEach((c) => {
-    c.classList.remove("card--expanded");
+    c.classList.remove("state-a", "state-b", "state-c");
     c.setAttribute("aria-expanded", "false");
   });
+  if (detailPane) {
+    detailPane.classList.add("detail-fade-out");
+    if (fadeTimeout) clearTimeout(fadeTimeout);
+    fadeTimeout = setTimeout(() => {
+      detailPane.innerHTML = "";
+      detailPane.classList.remove("detail-fade-out");
+    }, 200);
+  }
 }
 
 if (analysisGrid) {
-  analysisGrid.addEventListener("click", (e) => {
-    const card = e.target.closest(".analysis-card");
-    if (!card) return;
+  const cardsArray = Array.from(analysisCards);
 
-    const isExpanded = card.classList.contains("card--expanded");
-    if (isExpanded) {
-      card.classList.remove("card--expanded");
-      card.setAttribute("aria-expanded", "false");
-    } else {
-      // collapse others, expand clicked
-      analysisCards.forEach((c) => {
-        if (c !== card) {
-          c.classList.remove("card--expanded");
-          c.setAttribute("aria-expanded", "false");
-        }
-      });
-      card.classList.add("card--expanded");
-      card.setAttribute("aria-expanded", "true");
-      card.scrollIntoView({
-        block: "nearest",
-        inline: "nearest",
-        behavior: "smooth",
-      });
+  analysisGrid.addEventListener("click", (e) => {
+    const clickedCard = e.target.closest(".analysis-card");
+    if (!clickedCard) return;
+
+    const clickedIndex = cardsArray.indexOf(clickedCard);
+    if (clickedIndex === -1) return;
+
+    // Check if clicked card is already active
+    if (clickedCard.classList.contains("state-a")) {
+      resetAnalysis();
+      return;
+    }
+
+    // Apply rotation logic and visual states
+    cardsArray.forEach((card, i) => {
+      card.classList.remove("state-a", "state-b", "state-c");
+      const diff = (i - clickedIndex + 3) % 3;
+      if (diff === 0) {
+        card.classList.add("state-a");
+        card.setAttribute("aria-expanded", "true");
+      } else if (diff === 1) {
+        card.classList.add("state-b");
+        card.setAttribute("aria-expanded", "false");
+      } else {
+        card.classList.add("state-c");
+        card.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Handle detail pane rendering with transition and race-condition safety
+    if (analysisContainer) {
+      analysisContainer.classList.add("has-active");
+    }
+
+    if (detailPane) {
+      if (fadeTimeout) clearTimeout(fadeTimeout);
+      detailPane.classList.add("detail-fade-out");
+
+      fadeTimeout = setTimeout(() => {
+        const cardTitle = clickedCard.querySelector(".card-title")?.innerHTML || "";
+        const cardNumText = clickedCard.querySelector(".card-num")?.textContent || `0${clickedIndex + 1}`;
+        const cardBodies = clickedCard.querySelectorAll(".card-body");
+        
+        let bodyHtml = "";
+        cardBodies.forEach(p => {
+          bodyHtml += `<p class="detail-body">${p.innerHTML}</p>`;
+        });
+
+        detailPane.innerHTML = `
+          <div class="analysis-detail-content">
+            <div class="detail-num">${cardNumText}</div>
+            ${bodyHtml}
+          </div>
+        `;
+
+        detailPane.classList.remove("detail-fade-out");
+      }, 200);
     }
   });
 
-  // Keyboard support: delegate keydown on grid
   analysisGrid.addEventListener("keydown", (e) => {
     const active = document.activeElement;
     if (!active || !active.classList.contains("analysis-card")) return;
@@ -176,7 +227,49 @@ if (analysisGrid) {
       e.preventDefault();
       active.click();
     }
-    if (e.key === "Escape") collapseAll();
+  });
+}
+
+// Global Escape key handler for reset
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    resetAnalysis();
+  }
+});
+
+// ── SCENE 5 VIEWPOINTS INTERACTION ──
+const viewPanels = document.querySelectorAll(".view-panel");
+viewPanels.forEach((panel) => {
+  panel.addEventListener("click", () => {
+    panel.classList.toggle("expanded");
+    const isExpanded = panel.classList.contains("expanded");
+    panel.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+  });
+
+  panel.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      panel.click();
+    }
+  });
+});
+
+// ── SCENE 5 CONCLUSION INTERACTION ──
+const conclusionBtn = document.querySelector(".views-conclusion-btn");
+const conclusionContent = document.querySelector(".views-conclusion-content");
+
+if (conclusionBtn && conclusionContent) {
+  conclusionBtn.addEventListener("click", () => {
+    conclusionContent.classList.toggle("expanded");
+    const isExpanded = conclusionContent.classList.contains("expanded");
+    conclusionBtn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+  });
+
+  conclusionBtn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      conclusionBtn.click();
+    }
   });
 }
 

@@ -1,430 +1,390 @@
 <!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Con Người & Xã Hội</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div id="cursor"></div>
-    <div id="cursor-ring"></div>
-    <div id="progress"></div>
 
-    <nav>
-      <div class="nav-logo">Triết học Mác – Lênin</div>
-      <div class="nav-tag">Bản chất con người</div>
-    </nav>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Con Người & Xã Hội</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
 
-    <!-- ══════════════════════════════════════════
+<body>
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+  <div id="progress"></div>
+
+  <nav>
+    <div class="nav-logo">Triết học Mác – Lênin</div>
+    <div class="nav-tag">Bản chất con người</div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
        SCENE 1 — HERO
   ══════════════════════════════════════════ -->
-    <section class="scene" id="scene-hero">
-      <div class="sky"></div>
-      <div class="stars"></div>
-      <div class="moon"></div>
+  <section class="scene" id="scene-hero">
+    <div class="sky"></div>
+    <div class="stars"></div>
+    <div class="moon"></div>
 
-      <div class="clouds-layer">
-        <div class="cloud c1"></div>
-        <div class="cloud c2"></div>
-        <div class="cloud c3"></div>
-        <div class="cloud c4"></div>
-      </div>
+    <div class="clouds-layer">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+      <div class="cloud c4"></div>
+    </div>
 
-      <div class="atmos"></div>
-      <div class="atmos-2"></div>
+    <div class="atmos"></div>
+    <div class="atmos-2"></div>
 
-      <!-- Mountains SVG layers -->
-      <svg
-        class="mountains mtn-far"
-        viewBox="0 0 1440 400"
-        preserveAspectRatio="xMidYMax slice"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M0,400 L0,280 L120,200 L240,260 L360,160 L480,220 L600,120 L720,180 L840,100 L960,160 L1080,80 L1200,140 L1320,60 L1440,120 L1440,400 Z"
-          fill="#1a1208"
-        />
+    <!-- Mountains SVG layers -->
+    <svg class="mountains mtn-far" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"
+      xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M0,400 L0,280 L120,200 L240,260 L360,160 L480,220 L600,120 L720,180 L840,100 L960,160 L1080,80 L1200,140 L1320,60 L1440,120 L1440,400 Z"
+        fill="#1a1208" />
+    </svg>
+    <svg class="mountains mtn-mid" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"
+      xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M0,400 L0,320 L180,240 L300,290 L420,200 L540,260 L660,170 L780,230 L900,150 L1020,200 L1140,120 L1260,170 L1380,90 L1440,150 L1440,400 Z"
+        fill="#110d08" />
+    </svg>
+    <svg class="mountains mtn-near" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"
+      xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M0,400 L0,350 L100,300 L200,330 L320,260 L440,310 L560,230 L680,280 L800,200 L920,250 L1040,180 L1160,230 L1280,160 L1440,220 L1440,400 Z"
+        fill="#0d0908" />
+    </svg>
+    <svg class="mountains mtn-fore" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice"
+      xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,200 L0,140 L200,100 L400,160 L600,80 L800,140 L1000,60 L1200,120 L1440,80 L1440,200 Z"
+        fill="#080605" />
+    </svg>
+
+    <!-- Deer silhouette -->
+    <div class="silhouette">
+      <svg width="120" height="100" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body -->
+        <ellipse cx="62" cy="72" rx="28" ry="16" fill="#050403" />
+        <!-- Neck -->
+        <path d="M50,72 L44,55 L52,52 L58,68" fill="#050403" />
+        <!-- Head -->
+        <ellipse cx="44" cy="48" rx="10" ry="8" fill="#050403" />
+        <!-- Antlers -->
+        <path d="M40,40 L36,20 M36,20 L30,12 M36,20 L32,28 M36,20 L42,14" stroke="#050403" stroke-width="2"
+          stroke-linecap="round" />
+        <path d="M48,38 L52,18 M52,18 L58,10 M52,18 L56,26 M52,18 L46,12" stroke="#050403" stroke-width="2"
+          stroke-linecap="round" />
+        <!-- Legs -->
+        <line x1="52" y1="84" x2="48" y2="100" stroke="#050403" stroke-width="4" stroke-linecap="round" />
+        <line x1="60" y1="86" x2="58" y2="100" stroke="#050403" stroke-width="4" stroke-linecap="round" />
+        <line x1="70" y1="86" x2="72" y2="100" stroke="#050403" stroke-width="4" stroke-linecap="round" />
+        <line x1="78" y1="84" x2="80" y2="100" stroke="#050403" stroke-width="4" stroke-linecap="round" />
+        <!-- Tail -->
+        <ellipse cx="90" cy="68" rx="6" ry="4" fill="#080605" />
       </svg>
-      <svg
-        class="mountains mtn-mid"
-        viewBox="0 0 1440 400"
-        preserveAspectRatio="xMidYMax slice"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M0,400 L0,320 L180,240 L300,290 L420,200 L540,260 L660,170 L780,230 L900,150 L1020,200 L1140,120 L1260,170 L1380,90 L1440,150 L1440,400 Z"
-          fill="#110d08"
-        />
-      </svg>
-      <svg
-        class="mountains mtn-near"
-        viewBox="0 0 1440 400"
-        preserveAspectRatio="xMidYMax slice"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M0,400 L0,350 L100,300 L200,330 L320,260 L440,310 L560,230 L680,280 L800,200 L920,250 L1040,180 L1160,230 L1280,160 L1440,220 L1440,400 Z"
-          fill="#0d0908"
-        />
-      </svg>
-      <svg
-        class="mountains mtn-fore"
-        viewBox="0 0 1440 200"
-        preserveAspectRatio="xMidYMax slice"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M0,200 L0,140 L200,100 L400,160 L600,80 L800,140 L1000,60 L1200,120 L1440,80 L1440,200 Z"
-          fill="#080605"
-        />
-      </svg>
+    </div>
 
-      <!-- Deer silhouette -->
-      <div class="silhouette">
-        <svg
-          width="120"
-          height="100"
-          viewBox="0 0 120 100"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <!-- Body -->
-          <ellipse cx="62" cy="72" rx="28" ry="16" fill="#050403" />
-          <!-- Neck -->
-          <path d="M50,72 L44,55 L52,52 L58,68" fill="#050403" />
-          <!-- Head -->
-          <ellipse cx="44" cy="48" rx="10" ry="8" fill="#050403" />
-          <!-- Antlers -->
-          <path
-            d="M40,40 L36,20 M36,20 L30,12 M36,20 L32,28 M36,20 L42,14"
-            stroke="#050403"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-          <path
-            d="M48,38 L52,18 M52,18 L58,10 M52,18 L56,26 M52,18 L46,12"
-            stroke="#050403"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-          <!-- Legs -->
-          <line
-            x1="52"
-            y1="84"
-            x2="48"
-            y2="100"
-            stroke="#050403"
-            stroke-width="4"
-            stroke-linecap="round"
-          />
-          <line
-            x1="60"
-            y1="86"
-            x2="58"
-            y2="100"
-            stroke="#050403"
-            stroke-width="4"
-            stroke-linecap="round"
-          />
-          <line
-            x1="70"
-            y1="86"
-            x2="72"
-            y2="100"
-            stroke="#050403"
-            stroke-width="4"
-            stroke-linecap="round"
-          />
-          <line
-            x1="78"
-            y1="84"
-            x2="80"
-            y2="100"
-            stroke="#050403"
-            stroke-width="4"
-            stroke-linecap="round"
-          />
-          <!-- Tail -->
-          <ellipse cx="90" cy="68" rx="6" ry="4" fill="#080605" />
-        </svg>
-      </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Triết học Mác – Lênin · Luận điểm 1.5</p>
+      <h1 class="hero-title">
+        Con Người
+        <em>tổng hòa các quan hệ xã hội</em>
+      </h1>
+      <p class="hero-sub">
+        Câu chuyện về M — và bản chất người trong thời đại số
+      </p>
+    </div>
 
-      <div class="hero-content">
-        <p class="hero-eyebrow">Triết học Mác – Lênin · Luận điểm 1.5</p>
-        <h1 class="hero-title">
-          Con Người
-          <em>tổng hòa các quan hệ xã hội</em>
-        </h1>
-        <p class="hero-sub">
-          Câu chuyện về M — và bản chất người trong thời đại số
-        </p>
-      </div>
+    <div class="hero-scroll-hint">
+      <span class="scroll-text">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
 
-      <div class="hero-scroll-hint">
-        <span class="scroll-text">Scroll</span>
-        <div class="scroll-line"></div>
-      </div>
-    </section>
+  <div class="sep"></div>
 
-    <div class="sep"></div>
-
-    <!-- ══════════════════════════════════════════
-       SCENE 2 — LUẬN ĐIỂM CỐT LÕI
+  <!-- ══════════════════════════════════════════
+       SCENE 2 — PHÂN TÍCH TRIẾT HỌC
   ══════════════════════════════════════════ -->
-    <section class="section" id="scene-thesis">
-      <div class="reveal">
-        <p class="thesis-eyebrow">Luận điểm triết học</p>
+  <section class="section" id="scene-analysis">
+    <div class="analysis-header">
+      <p class="analysis-eyebrow reveal">Vận dụng luận điểm</p>
+      <h2 class="analysis-title reveal reveal-delay-1">
+        Trong tính hiện thực của nó, bản chất của con người </br>
+        là tổng hòa các quan hệ xã hội
+      </h2>
+    </div>
+    <div class="analysis-container">
+      <div class="analysis-detail-pane"></div>
+      <div class="analysis-grid">
+        <div class="analysis-card reveal reveal-delay-1" tabindex="0" role="button" aria-expanded="false">
+          <div class="card-num">01</div>
+          <h3 class="card-title">Trong sinh hoạt xã hội, khi hoạt động ở những điều kiện lịch sử cụ thể, con người cần
+            có
+            mối quan hệ với nhau để tồn tại và phát triển</h3>
+          <p class="card-body">
+            Để duy trì sự sống và phát triển bản thân, con người buộc phải hợp tác, giao tiếp và thiết lập các mối quan
+            hệ
+            với người khác. Tuy nhiên, việc hợp tác này không diễn ra tùy tiện mà bị giới hạn bởi "điều kiện lịch sử
+            nhất
+            định
+          </p>
+          <p class="card-body">
+            Con người sinh ra là một thực thể sinh học, nhưng chính xã hội mới "nhào nặn" nên tính cách, tư duy và bản
+            chất của họ. Vì xã hội và lịch sử luôn thay đổi, nên bản chất con người không bất biến mà thay đổi theo thời
+            đại
+          </p>
+        </div>
+        <div class="analysis-card reveal reveal-delay-2" tabindex="0" role="button" aria-expanded="false">
+          <div class="card-num">02</div>
+          <h3 class="card-title">Các quan hệ xã hội tạo nên bản chất của con người</h3>
+          <p class="card-body">
+            Sự tổng hòa các mối quan hệ; mỗi quan hệ xã hội có vị trí, vai trò khác nhau, có tác động qua lại, không
+            tách
+            rời nhau, chuyển hóa lẫn nhau để tạo nên một nhân cách hoàn chỉnh
+          </p>
+          <p class="card-body">
+            Quan hệ quá khứ, quan hệ vật chất, quan hệ tinh thần, quan hệ gia đình, quan hệ kinh tế, quan hệ phi kinh
+            tế,
+            v.v.. Tất cả các quan hệ đó đều góp phần hình thành nên bản chất con người
+          </p>
+          <p class="card-body">
+            Các quan hệ xã hội thay đổi thì ít hoặc nhiều, sớm hoặc muộn, bản chất con người cũng sẽ thay đổi theo để
+            thích nghi. Không có một "bản tính người" nào cố định mãi mãi.
+          </p>
+        </div>
+        <div class="analysis-card reveal reveal-delay-3" tabindex="0" role="button" aria-expanded="false">
+          <div class="card-num">03</div>
+          <h3 class="card-title">Các quan hệ xã hội khi đã hình thành thì có vai trò chi phối và quyết định các phương
+            diện khác của đời sống con người</h3>
+          <p class="card-body">
+            Con người không còn thuần túy là một động vật mà là một động vật xã hội.Con người “bẩm sinh đã là sinh vật
+            có
+            tính xã hội”
+          </p>
+          <p class="card-body">
+            Khi xã hội loài người hình thành, các quy tắc xã hội (luật pháp, đạo đức, văn hóa) chi phối các bản năng
+            sinh
+            học đó, giúp con người tồn tại, phát triển và chi phối
+          </p>
+        </div>
       </div>
-      <div class="thesis-body reveal reveal-delay-1">
-        Bản chất của con người
-        <strong>không phải là thứ bất biến </strong>
-        được quy định từ trước — mà được
-        <strong>hình thành và thể hiện </strong>
-        qua toàn bộ hệ thống quan hệ xã hội mà con người đang sống trong đó.
-      </div>
-      <div class="thesis-quote reveal reveal-delay-2">
-        <p>
-          "Trong tính hiện thực của nó, bản chất của con người là tổng hòa các
-          quan hệ xã hội."
-        </p>
-        <cite>— Karl Marx, Luận đề về Feuerbach (1845)</cite>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <div class="sep"></div>
+  <div class="sep"></div>
 
-    <!-- ══════════════════════════════════════════
+  <!-- ══════════════════════════════════════════
        SCENE 3 — NHÂN VẬT M
   ══════════════════════════════════════════ -->
-    <section class="section" id="scene-m">
-      <div class="m-layout">
-        <!-- Visual: fake phone -->
-        <div class="m-visual reveal">
-          <div class="m-bg"></div>
-          <div class="m-mask-glow"></div>
-          <div class="m-phone">
-            <div class="m-phone-inner">
-              <div class="m-phone-status">
-                <span>@nguyen_m_life</span>
-                <span
-                  >12.4K
-                  <svg
-                    class="icon-eye"
-                    viewBox="0 0 24 24"
-                    width="16"
-                    height="16"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path
-                      fill="currentColor"
-                      d="M12 5c-5 0-9 4-9 7s4 7 9 7 9-4 9-7-4-7-9-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 .001 6.001A3 3 0 0 0 12 9z"
-                    /></svg
-                ></span>
-              </div>
-              <div class="m-phone-content">
-                <div class="m-profile-row">
-                  <div class="m-avatar"></div>
-                  <div class="m-profile-text">
-                    <span class="m-name">Nguyễn M.</span>
-                    <span class="m-caption"
-                      >năng động · tích cực · truyền cảm hứng ✨</span
-                    >
-                  </div>
-                </div>
-                <div class="m-post-img">✦</div>
-                <div class="m-likes">❤ 1,824 lượt thích</div>
-                <div class="m-caption-real">
-                  <span>@nguyen_m_life</span> Mỗi ngày là một cơ hội mới để tỏa
-                  sáng 🌟 #positivevibes
+  <section class="section" id="scene-m">
+    <div class="m-layout">
+      <!-- Visual: fake phone -->
+      <div class="m-visual reveal">
+        <div class="m-bg"></div>
+        <div class="m-mask-glow"></div>
+        <div class="m-phone">
+          <div class="m-phone-inner">
+            <div class="m-phone-status">
+              <span>@nguyen_m_life</span>
+              <span>12.4K
+                <svg class="icon-eye" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                  <path fill="currentColor"
+                    d="M12 5c-5 0-9 4-9 7s4 7 9 7 9-4 9-7-4-7-9-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 .001 6.001A3 3 0 0 0 12 9z" />
+                </svg></span>
+            </div>
+            <div class="m-phone-content">
+              <div class="m-profile-row">
+                <div class="m-avatar"></div>
+                <div class="m-profile-text">
+                  <span class="m-name">Nguyễn M.</span>
+                  <span class="m-caption">năng động · tích cực · truyền cảm hứng ✨</span>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="m-divider"></div>
-
-        <!-- Text -->
-        <div class="m-text">
-          <p class="m-chapter reveal">Nhân vật · Case Study</p>
-          <h2 class="m-heading reveal reveal-delay-1">
-            Sinh viên M
-            <em>hai thế giới, một con người</em>
-          </h2>
-          <p class="m-desc reveal reveal-delay-2">
-            M lên thành phố học đại học. Trên mạng xã hội, M xây dựng hình ảnh
-            một người năng động, tích cực, "truyền cảm hứng". Tuy nhiên, ngoài
-            đời M lại sống khép kín, áp lực, nhiều khi cảm thấy cô đơn và mệt
-            mỏi.
-          </p>
-          <div class="m-facts">
-            <div class="m-fact reveal reveal-delay-3">
-              <div class="m-fact-dot"></div>
-              <p class="m-fact-text">
-                M bắt đầu hành động theo "hình tượng online" hơn là cảm xúc thật
-                của mình.
-              </p>
-            </div>
-            <div class="m-fact reveal reveal-delay-4">
-              <div class="m-fact-dot"></div>
-              <p class="m-fact-text">
-                Các mối quan hệ cũng trở nên "diễn" nhiều hơn "thật".
-              </p>
-            </div>
-            <div class="m-fact reveal reveal-delay-5">
-              <div class="m-fact-dot"></div>
-              <p class="m-fact-text">
-                M cảm thấy mình
-                <em>"không biết con người thật của mình là ai."</em>
-              </p>
+              <div class="m-post-img">✦</div>
+              <div class="m-likes">❤ 1,824 lượt thích</div>
+              <div class="m-caption-real">
+                <span>@nguyen_m_life</span> Mỗi ngày là một cơ hội mới để tỏa
+                sáng 🌟 #positivevibes
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <div class="sep"></div>
+      <div class="m-divider"></div>
 
-    <!-- ══════════════════════════════════════════
-       SCENE 4 — PHÂN TÍCH TRIẾT HỌC
-  ══════════════════════════════════════════ -->
-    <section class="section" id="scene-analysis">
-      <div class="analysis-header">
-        <p class="analysis-eyebrow reveal">Vận dụng luận điểm</p>
-        <h2 class="analysis-title reveal reveal-delay-1">
-          Lý giải trường hợp M<br />
-          qua lăng kính Mác – Lênin
+      <!-- Text -->
+      <div class="m-text">
+        <p class="m-chapter reveal">Nhân vật · Case Study</p>
+        <h2 class="m-heading reveal reveal-delay-1">
+          Sinh viên M
+          <em>hai thế giới, một con người</em>
         </h2>
-      </div>
-      <div class="analysis-grid">
-        <div
-          class="analysis-card reveal reveal-delay-1"
-          tabindex="0"
-          role="button"
-          aria-expanded="false"
-        >
-          <div class="card-num">01</div>
-          <h3 class="card-title">Quan hệ xã hội tạo nên bản chất</h3>
-          <p class="card-body">
-            M không bị "xấu đi" hay "giả dối" bởi bản năng. Chính
-            <strong>môi trường mạng xã hội</strong> — với cơ chế likes,
-            followers, áp lực hình ảnh — là quan hệ xã hội mới đang định hình
-            lại bản chất của M.
-          </p>
-        </div>
-        <div
-          class="analysis-card reveal reveal-delay-2"
-          tabindex="0"
-          role="button"
-          aria-expanded="false"
-        >
-          <div class="card-num">02</div>
-          <h3 class="card-title">Bản chất thay đổi khi quan hệ thay đổi</h3>
-          <p class="card-body">
-            Khi quan hệ online lấn át quan hệ thực, M dần
-            <strong>mất đi sự kết nối thật</strong> với chính mình. Điều này
-            minh chứng: bản chất con người không cố định mà vận động theo các
-            quan hệ xã hội.
-          </p>
-        </div>
-        <div
-          class="analysis-card reveal reveal-delay-3"
-          tabindex="0"
-          role="button"
-          aria-expanded="false"
-        >
-          <div class="card-num">03</div>
-          <h3 class="card-title">Tổng hòa — không phải tổng cộng</h3>
-          <p class="card-body">
-            M vừa là sinh viên, vừa là người dùng mạng xã hội, vừa là con cái,
-            bạn bè... <strong>Mỗi quan hệ có trọng số khác nhau</strong>, tác
-            động qua lại, tạo nên chân dung phức tạp của bản chất người M thực
-            sự.
-          </p>
+        <p class="m-desc reveal reveal-delay-2">
+          M lên thành phố học đại học. Trên mạng xã hội, M xây dựng hình ảnh
+          một người năng động, tích cực, "truyền cảm hứng". Tuy nhiên, ngoài
+          đời M lại sống khép kín, áp lực, nhiều khi cảm thấy cô đơn và mệt
+          mỏi.
+        </p>
+        <div class="m-facts">
+          <div class="m-fact reveal reveal-delay-3">
+            <div class="m-fact-dot"></div>
+            <p class="m-fact-text">
+              M bắt đầu hành động theo "hình tượng online" hơn là cảm xúc thật
+              của mình.
+            </p>
+          </div>
+          <div class="m-fact reveal reveal-delay-4">
+            <div class="m-fact-dot"></div>
+            <p class="m-fact-text">
+              Các mối quan hệ cũng trở nên "diễn" nhiều hơn "thật".
+            </p>
+          </div>
+          <div class="m-fact reveal reveal-delay-5">
+            <div class="m-fact-dot"></div>
+            <p class="m-fact-text">
+              M cảm thấy mình
+              <em>"không biết con người thật của mình là ai."</em>
+            </p>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <div class="sep"></div>
+  <div class="sep"></div>
 
-    <!-- ══════════════════════════════════════════
-       SCENE 5 — HAI QUAN ĐIỂM
+  <!-- ══════════════════════════════════════════
+       SCENE 4 — HAI QUAN ĐIỂM
   ══════════════════════════════════════════ -->
-    <section class="section" id="scene-views">
-      <p class="views-eyebrow reveal">
-        Hai quan điểm xuất hiện · Mở ra thảo luận
-      </p>
+  <section class="section" id="scene-views">
+    <p class="views-eyebrow reveal">
+      Hai quan điểm xuất hiện
+    </p>
 
-      <div class="views-split reveal reveal-delay-1">
-        <div class="view-panel">
-          <div class="view-label">Quan điểm A</div>
-          <p class="view-statement">
-            "Con người phải sống đúng với bản chất thật bên trong, không bị xã
-            hội chi phối."
-          </p>
-          <p class="view-note">
-            Quan điểm này thiên về chủ nghĩa duy tâm — cho rằng tồn tại một "bản
-            ngã" cố định, bất biến, không phụ thuộc vào hoàn cảnh.
-          </p>
+    <div class="views-split reveal reveal-delay-1">
+      <div class="view-panel" tabindex="0" role="button" aria-expanded="false">
+        <div class="view-label">Quan điểm 1 <span class="toggle-icon">+</span></div>
+        <p class="view-statement">
+          "Con người phải sống đúng với bản chất thật bên trong, không bị xã hội chi phối."
+        </p>
+        <div class="view-details">
+          <p class="view-detail-item"><strong>Theo triết:</strong> Quan điểm này mang tính chất của chủ nghĩa cá nhân.
+            Nó coi bản chất con người là cái có sẵn, bất biến, nằm sâu bên trong một cá nhân độc lập. Triết học Mác
+            khẳng định không có một bản chất con người nào tự sinh ra mà không có sự tác động của xã hội. Cái mà M gọi
+            là "cảm xúc thật", "nỗi cô đơn" hay "sự mệt mỏi" của mình thực chất cũng là sản phẩm được nhào nặn từ những
+            trải nghiệm tương tác thực tế khi M phải dịch chuyển môi trường sống từ quê lên thành phố học đại học.</p>
+          <p class="view-detail-item"><strong>Điểm hay:</strong> Quan điểm này bảo vệ tính độc lập cá nhân và quyền tự
+            chủ. Nó chống lại sự đồng hóa khiên cưỡng, nhắc nhở con người không được đánh mất đi những giá trị cốt lõi,
+            sự chân thành, đạo đức và cảm xúc tự nhiên của mình chỉ để chạy theo những danh vọng ảo hay sự áp đặt từ đám
+            đông.</p>
         </div>
-        <div class="views-vs">VS</div>
-        <div class="view-panel">
-          <div class="view-label">Quan điểm B</div>
-          <p class="view-statement">
-            "Con người vốn là sản phẩm của xã hội, nên việc thay đổi theo môi
-            trường là bình thường."
-          </p>
-          <p class="view-note">
-            Gần hơn với quan điểm duy vật biện chứng — nhưng cần phân biệt giữa
-            thay đổi tích cực và bị cuốn vào tha hóa không có ý thức.
+      </div>
+      <div class="views-vs">VS</div>
+      <div class="view-panel" tabindex="0" role="button" aria-expanded="false">
+        <div class="view-label">Quan điểm 2 <span class="toggle-icon">+</span></div>
+        <p class="view-statement">
+          "Con người vốn là sản phẩm của xã hội, nên việc thay đổi theo môi trường là bình thường."
+        </p>
+        <div class="view-details">
+          <p class="view-detail-item"><strong>Theo triết:</strong> Khi M thay đổi môi trường (từ quê lên thành phố, từ
+            đời thực lên mạng xã hội), các hệ thống quan hệ xã hội của M thay đổi. Việc bản chất và hành vi của M thay
+            đổi theo để thích nghi với môi trường mới là một điều tất yếu. Bản chất con người được dệt nên từ một mạng
+            lưới vô số các mối quan hệ: từ kinh tế, vật chất cho đến tình cảm, tinh thần; từ những giá trị trong quá khứ
+            cho đến những tương tác ở hiện tại.</p>
+          <p class="view-detail-item"><strong>Điểm xấu:</strong> Nó coi con người là một thực thể hoàn toàn thụ động,
+            chỉ biết hứng chịu và nhào nặn theo mọi dòng xô đẩy của hoàn cảnh. Nó vô tình biện minh cho lối sống cơ hội,
+            đạo đức giả, "gió chiều nào che chiều ấy" và triệt tiêu tính tích cực, sức sáng tạo của chủ thể con người.
           </p>
         </div>
       </div>
+    </div>
 
-      <p class="views-open-note reveal reveal-delay-2">
-        ✦ &nbsp; Nhóm sẽ mở rộng thảo luận về hai quan điểm này &nbsp; ✦
-      </p>
-    </section>
+    <div class="views-conclusion-btn reveal reveal-delay-2" tabindex="0" role="button" aria-expanded="false">
+      ✦ Kết luận ✦
+    </div>
 
-    <div class="sep"></div>
+    <div class="views-conclusion-content">
+      <div class="views-conclusion-inner">
+        <p class="conclusion-desc-item">
+          Đúng là "bản chất con người là tổng hòa các quan hệ xã hội", nghĩa là chúng ta không thể tách rời xã hội để
+          tồn tại, việc chúng ta thay đổi để thích nghi với môi trường mới là tất yếu và bình thường.
+        </p>
+        <p class="conclusion-desc-item">
+          Tuy nhiên, con người khác con vật ở chỗ: con vật chỉ thích nghi thụ động với tự nhiên, còn con người có ý
+          thức, có tư duy tự phản tỉnh và có tính năng động chủ quan. Do đó, thích nghi với môi trường không có nghĩa là
+          để môi trường 'đồng hóa' hay biến mình thành một bản sao giả tạo. Chúng ta phải có một cái gốc vững chắc bên
+          trong - cái gốc đó được hình thành từ những giá trị đạo đức, trải nghiệm chân thật, nền tảng gia đình tốt đẹp
+          - để làm màng lọc trước những tác động tiêu cực từ xã hội.
+        </p>
+      </div>
+    </div>
+  </section>
 
-    <!-- ══════════════════════════════════════════
+  <div class="sep"></div>
+
+  <!-- ═════════════════════════════════════════
+       SCENE 5 — VIDEO
+  ══════════════════════════════════════════ -->
+  <section class="section" id="scene-video">
+    <div class="video-header">
+      <p class="analysis-eyebrow reveal">Thước phim ngắn</p>
+      <h2 class="analysis-title reveal reveal-delay-1">
+        Góc nhìn mở rộng<br />
+        <em>về bản chất con người</em>
+      </h2>
+    </div>
+    <div class="video-wrapper reveal reveal-delay-2">
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/7sxQH99zCcI?si=Py27JRMS22FEJY-Z"
+        title="YouTube video player" frameborder="0" allow="
+            accelerometer;
+            autoplay;
+            clipboard-write;
+            encrypted-media;
+            gyroscope;
+            picture-in-picture;
+            web-share;
+          " referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
        SCENE 6 — KẾT LUẬN
   ══════════════════════════════════════════ -->
-    <section class="section" id="scene-conclusion">
-      <div class="conclusion-glow"></div>
-      <div class="conclusion-content">
-        <p class="conclusion-eyebrow reveal">Kết luận</p>
-        <h2 class="conclusion-title reveal reveal-delay-1">
-          Hiểu M,<br />
-          <em>hiểu chúng ta</em>
-        </h2>
-        <div class="conclusion-divider reveal reveal-delay-2"></div>
-        <p class="conclusion-body reveal reveal-delay-3">
-          Trường hợp của M không phải ngoại lệ — đó là hình ảnh của thế hệ đang
-          sống trong giao điểm giữa hai hệ thống quan hệ xã hội: thực và ảo.
-          Triết học Mác – Lênin nhắc nhở chúng ta rằng để hiểu bản chất con
-          người, phải nhìn vào toàn bộ hệ thống quan hệ xã hội mà họ đang tồn
-          tại — không chỉ hành vi bên ngoài.
-        </p>
-        <div class="conclusion-divider reveal reveal-delay-4"></div>
-        <p class="conclusion-tag reveal reveal-delay-5">
-          Triết học Mác – Lênin · Luận điểm 1.5 · Nhóm 12
-        </p>
-        <div class="thanks reveal reveal-delay-6">
-          <h3 class="thanks-title">Xin cảm ơn</h3>
-          <p class="thanks-body">Cảm ơn quý thầy cô và các bạn đã lắng nghe.</p>
-        </div>
+  <section class="section" id="scene-conclusion">
+    <div class="conclusion-glow"></div>
+    <div class="conclusion-content">
+      <p class="conclusion-eyebrow reveal">Kết luận</p>
+      <h2 class="conclusion-title reveal reveal-delay-1">
+        Hiểu M,<br />
+        <em>hiểu chúng ta</em>
+      </h2>
+      <div class="conclusion-divider reveal reveal-delay-2"></div>
+      <p class="conclusion-body reveal reveal-delay-3">
+        Trường hợp của M không phải ngoại lệ — đó là hình ảnh của thế hệ đang
+        sống trong giao điểm giữa hai hệ thống quan hệ xã hội: thực và ảo.
+        Triết học Mác – Lênin nhắc nhở chúng ta rằng để hiểu bản chất con
+        người, phải nhìn vào toàn bộ hệ thống quan hệ xã hội mà họ đang tồn
+        tại — không chỉ hành vi bên ngoài.
+      </p>
+      <div class="conclusion-divider reveal reveal-delay-4"></div>
+      <p class="conclusion-tag reveal reveal-delay-5">
+        Triết học Mác – Lênin · Luận điểm 1.5 · Nhóm 12
+      </p>
+      <div class="thanks reveal reveal-delay-6">
+        <h3 class="thanks-title">Xin cảm ơn</h3>
+        <p class="thanks-body">Cảm ơn quý thầy cô và các bạn đã lắng nghe.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
-  </body>
+  <script src="script.js"></script>
+</body>
+
 </html>

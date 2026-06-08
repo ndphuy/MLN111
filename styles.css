@@ -22,7 +22,7 @@ html {
 body {
   background: var(--deep);
   color: var(--fog);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   overflow-x: hidden;
   cursor: none;
 }
@@ -128,8 +128,8 @@ nav {
 }
 
 .nav-logo {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
   letter-spacing: 0.3em;
   color: var(--mist);
   opacity: 0;
@@ -137,7 +137,7 @@ nav {
 }
 
 .nav-tag {
-  font-size: 0.7rem;
+  font-size: 1rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--mist);
@@ -370,7 +370,7 @@ nav {
 }
 
 .hero-eyebrow {
-  font-size: 0.72rem;
+  font-size: 1rem;
   letter-spacing: 0.45em;
   text-transform: uppercase;
   color: var(--gold);
@@ -469,7 +469,7 @@ nav {
 }
 
 .thesis-number {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(18rem, 35vw, 30rem);
   color: rgba(200, 169, 110, 0.04);
   position: absolute;
@@ -569,11 +569,11 @@ nav {
   transform: translate(-50%, -50%);
   width: 220px;
   border-radius: 36px;
-  border: 1px solid rgba(200, 169, 110, 0.14);
+  border: 1px solid rgba(200, 169, 110, 0.4);
   overflow: hidden;
-  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.74), 0 0 0 1px rgba(200, 169, 110, 0.06), inset 0 0 50px rgba(0, 0, 0, 0.35);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 6%, #000 18%, #000 82%, rgba(0, 0, 0, 0.8) 94%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 6%, #000 18%, #000 82%, rgba(0, 0, 0, 0.8) 94%, transparent 100%);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.74), 0 0 0 1px rgba(200, 169, 110, 0.1), inset 0 0 50px rgba(0, 0, 0, 0.35);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, #000 10%, #000 90%, rgba(0, 0, 0, 0.7) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, #000 10%, #000 90%, rgba(0, 0, 0, 0.7) 100%);
 }
 
 .m-phone-inner {
@@ -611,7 +611,7 @@ nav {
   text-transform: uppercase;
   display: flex;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(200, 169, 110, 0.1);
+  border-bottom: 1px solid rgba(200, 169, 110, 0.3);
 }
 
 .m-phone-content {
@@ -710,7 +710,7 @@ nav {
 }
 
 .m-chapter {
-  font-size: 0.7rem;
+  font-size: 1rem;
   letter-spacing: 0.4em;
   text-transform: uppercase;
   color: var(--gold);
@@ -800,11 +800,10 @@ nav {
 
 .analysis-header {
   text-align: center;
-  margin-bottom: 8vh;
 }
 
 .analysis-eyebrow {
-  font-size: 0.7rem;
+  font-size: 1.2rem;
   letter-spacing: 0.4em;
   text-transform: uppercase;
   color: var(--gold);
@@ -813,27 +812,120 @@ nav {
 
 .analysis-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-size: 2.2rem;
   font-weight: 700;
   color: var(--fog);
   line-height: 1.15;
 }
 
-.analysis-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
+.analysis-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  position: relative;
   margin-top: 6vh;
+  min-height: 520px;
+}
+
+.analysis-container.has-active {
+  justify-content: space-between;
+}
+
+.analysis-detail-pane {
+  flex: 0 0 0%;
+  max-width: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  height: 460px;
+  transform: translateX(-40px);
+  transition: flex-basis 0.6s ease-in-out, max-width 0.6s ease-in-out, opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+  border-right: 1px solid rgba(200, 169, 110, 0.1);
+  padding-right: 0;
+}
+
+.analysis-container.has-active .analysis-detail-pane {
+  flex: 0 0 40%;
+  max-width: 40%;
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: all;
+  padding-right: 2rem;
+}
+
+.analysis-detail-pane.detail-fade-out {
+  opacity: 0 !important;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.analysis-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.analysis-detail-content .detail-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  color: var(--gold);
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.analysis-detail-content .detail-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--fog);
+  line-height: 1.3;
+}
+
+.analysis-detail-content .detail-body {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--mist);
+}
+
+.analysis-grid {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+  min-width: fit-content;
+  flex-shrink: 0;
+  flex-grow: 0;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+.analysis-container.has-active .analysis-grid {
+  transform: translateX(clamp(0px, 2vw, 40px));
 }
 
 .analysis-card {
+  width: 250px;
+  height: 350px;
+  min-height: 350px;
+  max-height: 350px;
+  flex: 0 0 250px;
+  flex-shrink: 0;
+  flex-grow: 0;
+  box-sizing: border-box;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(200, 169, 110, 0.1);
-  padding: 3rem 2.5rem;
+  padding: 1.5rem 1rem;
   position: relative;
   overflow: hidden;
-  transition: background 0.32s, border-color 0.32s, transform 0.28s ease, padding 0.28s ease, box-shadow 0.28s ease;
+  transition: all 0.5s ease-in-out;
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .analysis-card::before {
@@ -857,22 +949,22 @@ nav {
   border-color: rgba(200, 169, 110, 0.25);
 }
 
-/* Expanded state when user clicks a card */
-.analysis-card.card--expanded {
-  transform: translateY(-6px) scale(1.02);
-  padding: 4rem 3rem;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 6px 20px rgba(0, 0, 0, 0.4);
-  z-index: 5;
-  background: rgba(200, 169, 110, 0.045);
-  border-color: rgba(200, 169, 110, 0.3);
+/* State system */
+.analysis-card.state-a {
+  border-color: var(--gold);
+  background: rgba(200, 169, 110, 0.08);
+  box-shadow: 0 10px 30px rgba(200, 169, 110, 0.15);
+  opacity: 1;
 }
 
-.analysis-card.card--expanded .card-title {
-  font-size: 1.6rem;
+.analysis-card.state-b {
+  border-color: rgba(200, 169, 110, 0.2);
+  opacity: 1;
 }
 
-.analysis-card.card--expanded .card-body {
-  font-size: 0.95rem;
+.analysis-card.state-c {
+  border-color: rgba(200, 169, 110, 0.05);
+  opacity: 0.4;
 }
 
 /* Focus visible for keyboard users */
@@ -882,26 +974,20 @@ nav {
 }
 
 .card-num {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 4rem;
-  color: rgba(200, 169, 110, 0.12);
-  line-height: 1;
-  margin-bottom: 1rem;
+  display: none;
 }
 
 .card-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--fog);
-  margin-bottom: 1rem;
   line-height: 1.3;
+  margin: 0;
 }
 
 .card-body {
-  font-size: 0.875rem;
-  line-height: 1.75;
-  color: var(--mist);
+  display: none;
 }
 
 .card-body strong {
@@ -920,7 +1006,7 @@ nav {
 }
 
 .views-eyebrow {
-  font-size: 0.7rem;
+  font-size: 1.3rem;
   letter-spacing: 0.4em;
   text-transform: uppercase;
   color: var(--gold);
@@ -942,6 +1028,7 @@ nav {
   border: 1px solid rgba(200, 169, 110, 0.12);
   position: relative;
   transition: all 0.5s;
+  cursor: pointer;
 }
 
 .view-panel:hover {
@@ -949,8 +1036,13 @@ nav {
   border-color: rgba(200, 169, 110, 0.3);
 }
 
+.view-panel:focus {
+  outline: 2px solid rgba(200, 169, 110, 0.95);
+  outline-offset: 8px;
+}
+
 .view-label {
-  font-size: 0.65rem;
+  font-size: 0.85rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--gold);
@@ -967,27 +1059,69 @@ nav {
   background: rgba(200, 169, 110, 0.2);
 }
 
+.toggle-icon {
+  margin-left: 0.4rem;
+  font-size: 1rem;
+  font-weight: normal;
+  transition: transform 0.3s ease;
+  color: var(--gold);
+}
+
+.view-panel.expanded .toggle-icon {
+  transform: rotate(45deg);
+}
+
 .view-statement {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(1.2rem, 2vw, 1.7rem);
   font-style: italic;
   color: var(--fog);
   line-height: 1.5;
+  margin-bottom: 0;
+  transition: margin-bottom 0.4s ease;
+}
+
+.view-panel.expanded .view-statement {
   margin-bottom: 2rem;
 }
 
-.view-note {
-  font-size: 0.8rem;
+.view-details {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    margin-top 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 0;
+}
+
+.view-panel.expanded .view-details {
+  max-height: 1000px;
+  opacity: 1;
+  margin-top: 1.5rem;
+}
+
+.view-detail-item {
+  font-size: 0.95rem;
   color: var(--mist);
   line-height: 1.7;
-  opacity: 0.7;
+  margin-bottom: 1rem;
+}
+
+.view-detail-item strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.view-detail-item:last-child {
+  margin-bottom: 0;
 }
 
 .views-vs {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 1.2rem;
   color: var(--gold);
   letter-spacing: 0.1em;
@@ -996,14 +1130,86 @@ nav {
   border-bottom: 1px solid rgba(200, 169, 110, 0.12);
 }
 
-.views-open-note {
+.views-conclusion-btn {
   text-align: center;
-  margin-top: 4rem;
+  margin: 4rem auto 0;
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   color: var(--gold);
-  opacity: 0.7;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+  padding: 0.5rem 1.5rem;
+  display: block;
+  position: relative;
+  width: fit-content;
+}
+
+.views-conclusion-btn:hover {
+  color: var(--fog);
+  text-shadow: 0 0 10px rgba(200, 169, 110, 0.3);
+}
+
+.views-conclusion-btn:focus {
+  outline: 2px solid rgba(200, 169, 110, 0.95);
+  outline-offset: 4px;
+}
+
+.views-conclusion-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.views-conclusion-btn:hover::after {
+  width: 80%;
+}
+
+.views-conclusion-content {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    margin-top 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 0;
+  width: 100%;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.views-conclusion-content.expanded {
+  max-height: 1000px;
+  opacity: 1;
+  margin-top: 2rem;
+}
+
+.views-conclusion-inner {
+  padding: 2.5rem;
+  background: rgba(255, 255, 255, 0.012);
+  border: 1px solid rgba(200, 169, 110, 0.15);
+  border-radius: 8px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+}
+
+.conclusion-desc-item {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--mist);
+  margin-bottom: 1.2rem;
+  text-align: justify;
+}
+
+.conclusion-desc-item:last-child {
+  margin-bottom: 0;
 }
 
 /* ── SCENE 6: KẾT LUẬN ── */
@@ -1011,12 +1217,12 @@ nav {
   background: var(--deep);
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 10vh 10vw;
+  padding: 6vh 10vw;
   position: relative;
-  overflow: hidden;
 }
 
 .conclusion-glow {
@@ -1033,10 +1239,11 @@ nav {
 .conclusion-content {
   position: relative;
   z-index: 2;
+  margin: auto 0;
 }
 
 .conclusion-eyebrow {
-  font-size: 0.7rem;
+  font-size: 1.3rem;
   letter-spacing: 0.4em;
   text-transform: uppercase;
   color: var(--gold);
@@ -1045,7 +1252,7 @@ nav {
 
 .conclusion-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(3rem, 7vw, 7rem);
+  font-size: clamp(2.5rem, 6vw, 6rem);
   font-weight: 700;
   color: var(--fog);
   line-height: 1;
@@ -1075,7 +1282,7 @@ nav {
 }
 
 .conclusion-tag {
-  font-size: 0.65rem;
+  font-size: 0.85rem;
   letter-spacing: 0.35em;
   text-transform: uppercase;
   color: var(--mist);
@@ -1089,8 +1296,8 @@ nav {
 }
 
 .thanks-title {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.6rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
   color: var(--gold);
   margin-bottom: 0.6rem;
 }
@@ -1098,7 +1305,7 @@ nav {
 .thanks-body {
   color: var(--mist);
   opacity: 0.85;
-  font-size: 1rem;
+  font-size: 1.2rem;
 }
 
 /* ── SCENE TRANSITIONS / REVEAL ── */
@@ -1179,4 +1386,30 @@ body::after {
   z-index: 1000;
   opacity: 0.5;
   mix-blend-mode: overlay;
+}
+
+/* ── VIDEO SECTION ── */
+#scene-video {
+  text-align: center;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 2.5rem auto 0;
+  aspect-ratio: 16 / 9;
+  /* tự co giãn theo màn hình */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
 }
